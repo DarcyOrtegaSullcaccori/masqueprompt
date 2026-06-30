@@ -182,6 +182,11 @@ const InstagramIcon = () => (
     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
   </svg>
 )
+const TikTokIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16.5 2h-3v13.2a2.4 2.4 0 1 1-2.4-2.4c.2 0 .4 0 .6.1V9.8a5.7 5.7 0 0 0-.6 0 5.4 5.4 0 1 0 5.4 5.4V8.3a6.6 6.6 0 0 0 4 1.4V6.6a3.6 3.6 0 0 1-3.6-3.6V2z" />
+  </svg>
+)
 const GitHubIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -283,26 +288,26 @@ const PROJECTS = [
   {
     title: 'Taller: Redes Neuronales',
     desc: 'Sesión interactiva donde los niños construyen su primera red neuronal con bloques visuales, sin código.',
-    img: '/images/hero-developer.png',
+    img: '/images/aprendizaje-profundo.png',
   },
   {
     title: 'Laboratorio de Datos',
     desc: 'Los jóvenes aprenden qué son los datos, cómo se etiquetan y por qué son el combustible de la IA.',
-    img: '/images/about-developer.png',
+    img: '/images/data-science.png',
   },
   {
     title: 'Club masqueprompt',
     desc: 'Espacio donde los participantes comparten lo que aprendieron, debaten y se hacen preguntas sobre IA.',
-    img: '/images/logo1.png',
+    img: '/images/logo.png',
   },
 ]
 
 const TEAM = [
-  { name: 'Liliana Paredes Mendivil', role: 'Miembro fundadora' },
-  { name: 'Giordano Daniel Medrano Cangalay', role: 'Miembro fundador' },
-  { name: 'Darcy Ortega Sullcaccori', role: 'Miembro fundadora' },
-  { name: 'Sebastián Huaypar Acurio', role: 'Miembro fundador' },
-  { name: 'Sebastian Ninasivincha Ore', role: 'Miembro fundador' },
+  { name: 'Liliana Paredes Mendivil', role: 'Miembro fundadora', img: '/images/team/liliana.jpeg', linkedin: 'https://www.linkedin.com/in/liliana-paredes-me06/', instagram: 'https://www.instagram.com/naailly.m/' },
+  { name: 'Giordano Daniel Medrano Cangalay', role: 'Miembro fundador', img: '/images/team/giordano.png', linkedin: 'https://www.linkedin.com/in/giordano-daniel-medrano-cangalaya-34a1623a3/', instagram: 'https://instagram.com/giordanomedranoc/' },
+  { name: 'Darcy Ortega Sullcaccori', role: 'Miembro fundador', img: '/images/team/darcy.jpeg', linkedin: 'https://www.linkedin.com/in/ortega-sullcaccori-darcy-64b1813a3/', instagram: 'https://www.instagram.com/ortega.darcy/' },
+  { name: 'Sebastián Huaypar Acurio', role: 'Miembro fundador', img: '/images/team/huaypar.png', linkedin: 'https://www.linkedin.com/in/sebashuaypar/', instagram: 'https://www.instagram.com/sebas_huaypar/' },
+  { name: 'Sebastian Ninasivincha Ore', role: 'Miembro fundador', img: '/images/team/ninasivincha.jpeg', linkedin: 'https://www.linkedin.com/in/sergio-sebastian-ninasivincha-ore-60421023b/', instagram: 'https://www.instagram.com/sebastianninasivincha/' },
 ]
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -486,13 +491,18 @@ export default function App() {
             {TEAM.map((m, i) => (
               <div key={i} className="team-member">
                 <div className="team-photo">
-                  <span className="team-initial">{m.name.charAt(0)}</span>
-                  <p className="team-photo-hint">Añade tu foto aquí</p>
+                  {m.img ? (
+                    <img src={m.img} alt={m.name} className="team-photo-img" />
+                  ) : (
+                    <>
+                      <span className="team-initial">{m.name.charAt(0)}</span>
+                      <p className="team-photo-hint">Añade tu foto aquí</p>
+                    </>
+                  )}
                 </div>
                 <div className="team-socials">
-                  <a href="#" className="social-link"><TwitterIcon /></a>
-                  <a href="#" className="social-link"><LinkedInIcon /></a>
-                  <a href="#" className="social-link"><InstagramIcon /></a>
+                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="social-link"><LinkedInIcon /></a>
+                  <a href={m.instagram} target="_blank" rel="noopener noreferrer" className="social-link"><InstagramIcon /></a>
                 </div>
                 <h3 className="team-name">{m.name}</h3>
                 <span className="team-role">{m.role}</span>
@@ -512,9 +522,9 @@ export default function App() {
             </div>
             <p className="footer-desc">Organización dedicada a enseñar a niños y jóvenes cómo funciona la inteligencia artificial por dentro.</p>
             <div className="footer-socials">
-              <a href="#" className="social-link social-btn"><TwitterIcon /></a>
-              <a href="#" className="social-link social-btn"><GitHubIcon /></a>
-              <a href="#" className="social-link social-btn"><YouTubeIcon /></a>
+              <a href="https://www.tiktok.com/@masqueprompt" target="_blank" rel="noopener noreferrer" className="social-link social-btn"><TikTokIcon /></a>
+              <a href="https://www.linkedin.com/company/masqueprompt/" target="_blank" rel="noopener noreferrer" className="social-link social-btn"><LinkedInIcon /></a>
+              <a href="https://www.instagram.com/masqueprompt/" target="_blank" rel="noopener noreferrer" className="social-link social-btn"><InstagramIcon /></a>
             </div>
           </div>
           <div>
@@ -528,10 +538,9 @@ export default function App() {
           <div>
             <div className="footer-col-title">Comunidad</div>
             <div className="footer-links">
-              <a href="#" className="footer-link">Discord</a>
-              <a href="#" className="footer-link">GitHub</a>
-              <a href="#" className="footer-link">YouTube</a>
-              <a href="#" className="footer-link">Twitter / X</a>
+              <a href="https://www.tiktok.com/@masqueprompt" target="_blank" rel="noopener noreferrer" className="footer-link">TikTok</a>
+              <a href="https://www.linkedin.com/company/masqueprompt/" target="_blank" rel="noopener noreferrer" className="footer-link">LinkedIn</a>
+              <a href="https://www.instagram.com/masqueprompt/" target="_blank" rel="noopener noreferrer" className="footer-link">Instagram</a>
             </div>
           </div>
           <div>
